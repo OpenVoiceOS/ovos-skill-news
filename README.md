@@ -1,21 +1,18 @@
-> # ⚠️ DEPRECATED
+> # ⚠️ REPLACED
 >
-> This OCP **search skill** is deprecated and unmaintained. OCP search skills
-> (`OVOSCommonPlaybackSkill` + `@ocp_search`) are replaced by **MediaProvider**
-> plugins loaded in-process by the
-> [`ovos-ocp-pipeline-plugin`](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin),
-> which dispatches search to them — the replacement is
-> [`ovos-media-provider-news`](https://github.com/OpenVoiceOS/ovos-media-provider-news).
-> The package is published, but it only does anything once the OCP pipeline's
-> MediaProvider dispatch is the default search path — installing it does not
-> replace this skill under the legacy OCP/`ovos-audio` stack. `ovos-media` is
-> a separate component (the player daemon) and is not involved in search.
+> This skill is replaced by the
+> [`ovos-media-provider-news`](https://github.com/OpenVoiceOS/ovos-media-provider-news)
+> plugin. Install the plugin and remove this skill:
 >
-> - **How MediaProviders work / how to migrate:** https://github.com/OpenVoiceOS/ovos-media/blob/dev/docs/media-providers.md
-> - **Base-class deprecation:** [ovos-workshop#423](https://github.com/OpenVoiceOS/ovos-workshop/pull/423)
+> ```bash
+> pip install ovos-media-provider-news
+> pip uninstall ovos-skill-news
+> ```
 >
-> This skill keeps working until the OCP pipeline's MediaProvider dispatch
-> becomes the default search path and this repository is archived.
+> The plugin needs
+> [`ovos-ocp-pipeline-plugin`](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin)
+> 1.3.0a1 or later, which loads it without configuration.
+> [How media providers work](https://github.com/OpenVoiceOS/ovos-media/blob/dev/docs/media-providers.md)
 
 # <img src='./res/icon/news.png' card_color='#40DBB0' width='50' height='50' style='vertical-align:bottom'/> News Streams
 
