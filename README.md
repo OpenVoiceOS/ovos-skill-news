@@ -1,3 +1,12 @@
+> # ⚠️ DEPRECATED
+>
+> The successor of this skill is the
+> [`ovos-media-provider-news`](https://github.com/OpenVoiceOS/ovos-media-provider-news)
+> plugin ([PyPI](https://pypi.org/project/ovos-media-provider-news/)).
+> [`ovos-ocp-pipeline-plugin`](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin)
+> 1.3.0a1 or later loads it without configuration.
+> [How media providers work](https://github.com/OpenVoiceOS/ovos-media/blob/dev/docs/media-providers.md)
+
 # <img src='./res/icon/news.png' card_color='#40DBB0' width='50' height='50' style='vertical-align:bottom'/> News Streams
 
 News Streams catalog
