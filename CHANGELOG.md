@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.12a1](https://github.com/OpenVoiceOS/ovos-skill-news/tree/0.4.12a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-news/compare/0.4.11a1...0.4.12a1)
+
+**Merged pull requests:**
+
+- docs: name the successor of this skill, and test the installed package [\#156](https://github.com/OpenVoiceOS/ovos-skill-news/pull/156) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.4.11a1](https://github.com/OpenVoiceOS/ovos-skill-news/tree/0.4.11a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-news/compare/0.4.10a4...0.4.11a1)
