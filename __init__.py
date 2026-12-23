@@ -12,7 +12,7 @@ from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import ocp_search, ocp_featured_media, intent_handler
 from ovos_workshop.skills.common_play import OVOSCommonPlaybackSkill
 
-from version import VERSION_MAJOR
+from ovos_skill_news.version import VERSION_MAJOR
 
 
 # Unified News Skill
