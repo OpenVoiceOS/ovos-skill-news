@@ -98,17 +98,16 @@ def _capture(mc, text, session_id):
 @pytest.mark.timeout(60)
 @pytest.mark.parametrize("row", GOLDEN_ROWS, ids=lambda r: r["utterance"])
 def test_golden_utterance(minicroft, row):
-    expected_intent = f"{SKILL_ID}:{row['intent_label']}"
+    expected = (SKILL_ID, row["intent_label"])
     messages = _capture(minicroft, row["utterance"], f"golden-{row['utterance']}")
     matched = [m for m in messages if m.msg_type == "ovos.intent.matched"]
     assert matched, (
         f"{row['utterance']!r}: expected ovos.intent.matched, got "
         f"{[m.msg_type for m in messages]!r}"
     )
-    names = [m.data.get("intent_name") for m in matched]
-    assert expected_intent in names, (
-        f"{row['utterance']!r}: expected intent_name {expected_intent!r}, got {names!r}"
-    )
+    # PIPELINE-1 section 9.2: the intent name and its skill are two fields
+    intents = [(m.data["skill_id"], m.data["intent_name"]) for m in matched]
+    assert expected in intents, f"{row['utterance']!r}: expected {expected!r}, got {intents!r}"
 
 
 @pytest.mark.timeout(60)
@@ -117,7 +116,5 @@ def test_negative_confusable_not_claimed(minicroft, negative):
     text, source_skill = negative
     messages = _capture(minicroft, text, f"negative-{text}")
     matched = [m for m in messages if m.msg_type == "ovos.intent.matched"]
-    claimed = any(
-        (m.data.get("intent_name") or "").startswith(f"{SKILL_ID}:") for m in matched
-    )
+    claimed = any(m.data["skill_id"] == SKILL_ID for m in matched)
     assert not claimed, f"{text!r} (from {source_skill}) was incorrectly claimed by {SKILL_ID}"

@@ -60,10 +60,10 @@ class NewsSkill(OVOSCommonPlaybackSkill):
         phrase = self.remove_voc(phrase, "world_news")
         phrase = self.remove_voc(phrase, "news")
 
-        phrase = self.remove_voc(phrase, "pt-pt")
-        phrase = self.remove_voc(phrase, "en-us")
-        phrase = self.remove_voc(phrase, "en-ca")
-        phrase = self.remove_voc(phrase, "en-gb")
+        phrase = self.remove_voc(phrase, "pt_pt")
+        phrase = self.remove_voc(phrase, "en_us")
+        phrase = self.remove_voc(phrase, "en_ca")
+        phrase = self.remove_voc(phrase, "en_gb")
         phrase = self.remove_voc(phrase, "es")
         phrase = self.remove_voc(phrase, "fi")
         phrase = self.remove_voc(phrase, "de")
@@ -75,13 +75,13 @@ class NewsSkill(OVOSCommonPlaybackSkill):
 
     def match_lang(self, phrase: str) -> List[str]:
         langs = []
-        if self.voc_match(phrase, "pt-pt"):
+        if self.voc_match(phrase, "pt_pt"):
             langs.append("pt-pt")
-        if self.voc_match(phrase, "en-us"):
+        if self.voc_match(phrase, "en_us"):
             langs.append("en-us")
-        if self.voc_match(phrase, "en-gb"):
+        if self.voc_match(phrase, "en_gb"):
             langs.append("en-gb")
-        if self.voc_match(phrase, "en-ca"):
+        if self.voc_match(phrase, "en_ca"):
             langs.append("en-ca")
         if self.voc_match(phrase, "en"):
             langs.append("en")
