@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.11a1](https://github.com/OpenVoiceOS/ovos-skill-news/tree/0.4.11a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-news/compare/0.4.10a4...0.4.11a1)
+
+**Merged pull requests:**
+
+- fix\(locale\): use valid file names and complete the Galician templates [\#157](https://github.com/OpenVoiceOS/ovos-skill-news/pull/157) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.4.10a4](https://github.com/OpenVoiceOS/ovos-skill-news/tree/0.4.10a4) (2026-09-02)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-news/compare/0.4.10a3...0.4.10a4)
