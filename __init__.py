@@ -32,8 +32,8 @@ class NewsSkill(OVOSCommonPlaybackSkill):
     }
 
     def __init__(self, *args, **kwargs):
-        log_deprecation("ovos-skill-news is deprecated, install "
-                        "ovos-media-provider-news instead",
+        log_deprecation("ovos-skill-news is deprecated, its successor is "
+                        "ovos-media-provider-news",
                         deprecation_version=f"{VERSION_MAJOR + 1}.0.0")
         self.default_bg = join(dirname(__file__), "res", "bg.jpg")
         self.archive = JsonStorage(f"{dirname(__file__)}/News.json")
