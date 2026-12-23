@@ -12,7 +12,7 @@ from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import ocp_search, ocp_featured_media, intent_handler
 from ovos_workshop.skills.common_play import OVOSCommonPlaybackSkill
 
-from version import VERSION_MAJOR
+from ovos_skill_news.version import VERSION_MAJOR
 
 
 # Unified News Skill
@@ -32,11 +32,9 @@ class NewsSkill(OVOSCommonPlaybackSkill):
     }
 
     def __init__(self, *args, **kwargs):
-        log_deprecation("ovos-skill-news is deprecated and will be replaced by "
-                         "ovos-media-provider-news once the OCP pipeline's "
-                         "MediaProvider dispatch becomes the default search path "
-                         "— install that MediaProvider plugin instead",
-                         deprecation_version=f"{VERSION_MAJOR + 1}.0.0")
+        log_deprecation("ovos-skill-news is deprecated, install "
+                        "ovos-media-provider-news instead",
+                        deprecation_version=f"{VERSION_MAJOR + 1}.0.0")
         self.default_bg = join(dirname(__file__), "res", "bg.jpg")
         self.archive = JsonStorage(f"{dirname(__file__)}/News.json")
         super().__init__(supported_media=[MediaType.NEWS, MediaType.GENERIC],
